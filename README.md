@@ -1,59 +1,45 @@
 # PaymoreCase
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+Paymore finansal yönetim paneli vaka çalışmasıdır. Bu proje, binlerce finansal işlem verisini performanslı, tip güvenli ve kullanıcı dostu bir şekilde sunmak üzere tasarlanmıştır.
 
-## Development server
+Canlı Demo (Live)
+Projenin canlı versiyonuna buradan ulaşabilirsiniz: paymore-case.vercel.app
 
-To start a local development server, run:
 
-```bash
+Teknik Özellikler & Challenge Çözümleri
+
+Bu projede dökümanda belirtilen kritik iş kuralları aşağıdaki yaklaşımlarla çözülmüştür:
+
+- **Infinite Scroll (Performans):** Herhangi bir dış kütüphane kullanılmadan, RxJS `combineLatest` ve `@HostListener` ile 12'şer kayıtlık dilimler (slice) halinde yükleme mekanizması kurulmuştur. Bu sayede DOM yükü minimize edilmiştir.
+- **Custom Pipe (Data Transformation):** `paymentType` sayısal değerlerini (1: Kredi Kartı, 2: Nakit vb.) metne dönüştüren ve "edge case" yönetimi yapan özel bir pipe geliştirilmiştir.
+- **Safe Navigation:** API'den gelebilecek `null` veya eksik veriler (context, branch vb.) için TypeScript Interface seviyesinde önlem alınmış ve arayüzde  ile çökme riskleri engellenmiştir.
+- **RxJS & State Management:** Veri akışı `Observable` stream'ler üzerinden yönetilmiş, `shareReplay` ile caching sağlanmış ve `async pipe` ile memory leak riskleri ortadan kaldırılmıştır.
+- **Modern Mimari:** Angular 17+ Standalone Component yapısı ve yeni `@for` control flow mekanizması kullanılmıştır.
+
+ Kurulum ve Çalıştırma
+
+Projeyi lokalinizde ayağa kaldırmak için:
+
+1. **Repoyu Klonlayın:**
+   ```bash
+   git clone [https://github.com/Berkwn/Paymore-case.git](https://github.com/Berkwn/Paymore-case.git)
+   cd Paymore-case
+Bağımlılıkları Yükleyin:
+
+Bash
+
+npm install
+Uygulamayı Başlatın:
+
+Bash
+
 ng serve
-```
+Tarayıcıdan http://localhost:4200 adresine gidin.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
+ Proje Yapısı ;
+core/: Servisler, Guardlar ve Modeller (Global iş mantığı)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+features/: Sayfa bazlı komponentler (Login, Dashboard)
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+shared/: Custom Pipelar ve ortak kart komponentleri
