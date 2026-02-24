@@ -1,0 +1,38 @@
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  border-left: 5px solid #bdc3c7;
+  transition: transform 0.2s;
+
+  &:hover { transform: translateY(-3px); }
+
+  &.success { border-left-color: #2ecc71; .badge { background: #e8f8f5; color: #2ecc71; } }
+  &.failed { border-left-color: #e74c3c; .badge { background: #fdedec; color: #e74c3c; } }
+  &.pending { border-left-color: #f39c12; .badge { background: #fef5e7; color: #f39c12; } }
+  &.refunded { border-left-color: #9b59b6; .badge { background: #f5eef8; color: #9b59b6; } }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+
+    .txn-id { font-weight: bold; color: #34495e; font-size: 14px; }
+    .badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+  }
+
+  .card-body {
+    .info-group {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 13px;
+      
+      label { color: #7f8c8d; }
+      span { font-weight: 500; color: #2c3e50; }
+    }
+  }
+}

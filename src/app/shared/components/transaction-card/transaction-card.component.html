@@ -1,0 +1,31 @@
+<div class="card" [ngClass]="transaction.status.toLowerCase()">
+  <div class="card-header">
+    <span class="txn-id">#{{ transaction.id }}</span>
+    <span class="status badge">{{ transaction.status }}</span>
+  </div>
+
+  <div class="card-body">
+    <div class="info-group">
+      <label>Tutar:</label>
+      <span>{{ transaction.financials.baseAmount | currency:transaction.financials.currency }}</span>
+    </div>
+    <div class="info-group">
+  <label>Ödeme Tipi:</label>
+  <span class="badge">{{ transaction.paymentType | paymentType }}</span>
+</div>
+    <div class="info-group">
+      <label>Tarih:</label>
+      <span>{{ transaction.timestamp | date:'dd.MM.yyyy HH:mm' }}</span>
+    </div>
+
+    <div class="info-group">
+      <label>Şube / Şehir:</label>
+      <span>{{ transaction.merchant.branch?.city ?? 'Şube Bilgisi Yok' }}</span>
+    </div>
+
+    <div class="info-group">
+      <label>Cihaz / OS:</label>
+      <span>{{ transaction.context?.deviceOS ?? 'Bilinmeyen Cihaz' }}</span>
+    </div>
+  </div>
+</div>

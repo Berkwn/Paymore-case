@@ -1,0 +1,27 @@
+<div class="dashboard-layout">
+  <header>
+    <div class="logo">Paymore Dashboard</div>
+    <button class="logout-btn" (click)="logout()">Çıkış Yap</button>
+  </header>
+
+  
+  <main>
+    <h1 style="text-align:  center;">Son İşlemler</h1>
+    @if (transactions$ | async; as transactions) {
+      
+      <div class="grid-container">
+        @for (item of transactions; track item.id) {
+          <app-transaction-card [transaction]="item"></app-transaction-card>
+        } @empty {
+          <p>Herhangi bir işlem bulunamadı.</p>
+        }
+      </div>
+
+    } @else {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Finansal veriler güvenli bir şekilde yükleniyor...</p>
+      </div>
+    }
+  </main>
+</div>
